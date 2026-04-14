@@ -1,0 +1,27 @@
+[Unit]
+Description=Telegram Email Tracker Bot
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+# --- Замените YOUR_USER на вашего системного пользователя ---
+User=YOUR_USER
+Group=YOUR_USER
+
+# --- Путь к папке с ботом ---
+WorkingDirectory=/home/YOUR_USER/ClaudeBotTG
+
+# --- Запуск через виртуальное окружение ---
+ExecStart=/home/YOUR_USER/ClaudeBotTG/venv/bin/python bot.py
+
+# Перезапуск при сбое (через 10 секунд)
+Restart=on-failure
+RestartSec=10
+
+# Логи идут в journald (смотреть: journalctl -u claudebottg -f)
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=claudebottg
+
+[Install]
+WantedBy=multi-user.target
